@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>toFixed() vs toPrecision() Example</h1>
+<h2>Using: let num = 123.456;</h2>
+
+<div id="demo"></div>
+
+<script>
+let num = 123.456;
+
+let output = "<h3>Original number: " + num + "</h3>";
+
+output += "<h4>toFixed() - Controls decimal places:</h4>";
+output += "<ul>";
+output += "<li>num.toFixed(0): \"" + num.toFixed(0) + "\" (0 decimal places)</li>";
+output += "<li>num.toFixed(1): \"" + num.toFixed(1) + "\" (1 decimal place)</li>";
+output += "<li>num.toFixed(2): \"" + num.toFixed(2) + "\" (2 decimal places)</li>";
+output += "<li>num.toFixed(3): \"" + num.toFixed(3) + "\" (3 decimal places)</li>";
+output += "<li>num.toFixed(4): \"" + num.toFixed(4) + "\" (4 decimal places)</li>";
+output += "</ul>";
+
+output += "<h4>toPrecision() - Controls total significant digits:</h4>";
+output += "<ul>";
+output += "<li>num.toPrecision(1): \"" + num.toPrecision(1) + "\" (1 significant digit)</li>";
+output += "<li>num.toPrecision(2): \"" + num.toPrecision(2) + "\" (2 significant digits)</li>";
+output += "<li>num.toPrecision(3): \"" + num.toPrecision(3) + "\" (3 significant digits)</li>";
+output += "<li>num.toPrecision(4): \"" + num.toPrecision(4) + "\" (4 significant digits)</li>";
+output += "<li>num.toPrecision(5): \"" + num.toPrecision(5) + "\" (5 significant digits)</li>";
+output += "<li>num.toPrecision(6): \"" + num.toPrecision(6) + "\" (6 significant digits)</li>";
+output += "</ul>";
+
+output += "<h4>Key Difference:</h4>";
+output += "<p><strong>toFixed(2):</strong> \"" + num.toFixed(2) + "\" - Shows 2 digits after decimal</p>";
+output += "<p><strong>toPrecision(2):</strong> \"" + num.toPrecision(2) + "\" - Shows 2 total significant digits</p>";
+
+document.getElementById("demo").innerHTML = output;
+</script>
+
+</body>
+</html>

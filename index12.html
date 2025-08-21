@@ -1,0 +1,32 @@
+<body>
+
+    <h2>JavaScript Math</h2>
+    
+    <p>Enter a maximum number and get a random integer between 0 and your number:</p>
+    
+    <input type="number" id="maxNumber" placeholder="Enter max number" min="1">
+    <br><br>
+    <button onclick="generateRandomInt()">Generate Random Number</button>
+
+    
+    <p id="demo"></p>
+    
+    <script>
+        function generateRandomInt() {
+            const maxNumber = parseInt(document.getElementById("maxNumber").value);
+            
+            // Validate input
+            if (isNaN(maxNumber) || maxNumber < 1) {
+                document.getElementById("demo").innerHTML = "Please enter a valid number greater than 0";
+                return;
+            }
+            
+            // Generate random number
+            const randomNumber = Math.floor(Math.random() * (maxNumber + 1));
+            
+            document.getElementById("demo").innerHTML = 
+                `Random number between 0 and ${maxNumber}: <strong>${randomNumber}</strong>`;
+        }
+    </script>
+    
+    </body>

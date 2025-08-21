@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+    <head></head>
+        <title>NaN Comparison Examples</title>
+    </head>
+    <body>
+
+<h1>NaN Comparison Examples</h1>
+<h2>Why Number.isNaN() is preferred over == and ===</h2>
+
+<div id="demo"></div>
+
+<script>
+let output = "<h3>Testing NaN comparisons:</h3>";
+
+// Create some NaN values
+let nan1 = NaN;
+let nan2 = 0 / 0;  // Results in NaN
+let nan3 = Math.sqrt(-1);  // Results in NaN
+let nan4 = parseInt("hello");  // Results in NaN
+
+output += "<h4>Different ways to create NaN:</h4>";
+output += "<ul>";
+output += "<li>let nan1 = NaN;</li>";
+output += "<li>let nan2 = 0 / 0; // " + nan2 + "</li>";
+output += "<li>let nan3 = Math.sqrt(-1); // " + nan3 + "</li>";
+output += "<li>let nan4 = parseInt('hello'); // " + nan4 + "</li>";
+output += "</ul>";
+
+output += "<h4>❌ Wrong ways to check for NaN:</h4>";
+output += "<table border='1' style='border-collapse: collapse; margin: 10px 0;'>";
+output += "<tr><th>Comparison</th><th>Result</th><th>Why it's wrong</th></tr>";
+
+// Wrong ways
+output += "<tr><td>NaN == NaN</td><td>" + (NaN == NaN) + "</td><td>NaN is never equal to anything, including itself!</td></tr>";
+output += "<tr><td>NaN === NaN</td><td>" + (NaN === NaN) + "</td><td>Even strict equality fails with NaN</td></tr>";
+output += "<tr><td>nan1 == nan2</td><td>" + (nan1 == nan2) + "</td><td>Two NaN values are not equal</td></tr>";
+output += "<tr><td>nan1 === nan2</td><td>" + (nan1 === nan2) + "</td><td>Strict equality also fails</td></tr>";
+
+output += "</table>";
+
+output += "<h4>✅ Correct ways to check for NaN:</h4>";
+output += "<table border='1' style='border-collapse: collapse; margin: 10px 0;'>";
+output += "<tr><th>Method</th><th>Result</th><th>Explanation</th></tr>";
+
+// Correct ways
+output += "<tr><td>Number.isNaN(NaN)</td><td>" + Number.isNaN(NaN) + "</td><td>Modern, recommended method</td></tr>";
+output += "<tr><td>Number.isNaN(nan1)</td><td>" + Number.isNaN(nan1) + "</td><td>Works with any NaN value</td></tr>";
+output += "<tr><td>Number.isNaN(nan2)</td><td>" + Number.isNaN(nan2) + "</td><td>Works with calculated NaN</td></tr>";
+output += "<tr><td>Number.isNaN(nan3)</td><td>" + Number.isNaN(nan3) + "</td><td>Works with Math operations</td></tr>";
+output += "<tr><td>Number.isNaN(nan4)</td><td>" + Number.isNaN(nan4) + "</td><td>Works with parsing operations</td></tr>";
+
+output += "</table>";
+
+output += "<h4>⚠️ Old method (not recommended):</h4>";
+output += "<table border='1' style='border-collapse: collapse; margin: 10px 0;'>";
+output += "<tr><th>Method</th><th>Result</th><th>Problem</th></tr>";
+
+// Old method
+output += "<tr><td>isNaN(NaN)</td><td>" + isNaN(NaN) + "</td><td>Works but has issues</td></tr>";
+output += "<tr><td>isNaN('hello')</td><td>" + isNaN('hello') + "</td><td>Returns true for strings!</td></tr>";
+output += "<tr><td>Number.isNaN('hello')</td><td>" + Number.isNaN('hello') + "</td><td>Correctly returns false</td></tr>";
+
+output += "</table>";
+
+output += "<h4>Practical Example:</h4>";
+output += "<p>Let's say you're calculating a result:</p>";
+
+// Practical example
+let result1 = 10 / 2;  // Valid calculation
+let result2 = 10 / 0;  // Results in Infinity
+let result3 = 0 / 0;   // Results in NaN
+
+output += "<ul>";
+output += "<li>10 / 2 = " + result1 + " (Number.isNaN: " + Number.isNaN(result1) + ")</li>";
+output += "<li>10 / 0 = " + result2 + " (Number.isNaN: " + Number.isNaN(result2) + ")</li>";
+output += "<li>0 / 0 = " + result3 + " (Number.isNaN: " + Number.isNaN(result3) + ")</li>";
+output += "</ul>";
+
+output += "<p><strong>Key takeaway:</strong> Use <code>Number.isNaN(value)</code> to check if a value is NaN. Never use <code>==</code> or <code>===</code> with NaN!</p>";
+
+document.getElementById("demo").innerHTML = output;
+</script>
+
+</body>
+</html>

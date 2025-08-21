@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM</title>
+</head>
+<body>
+
+    <div>
+        <p class="paragraph">First paragraph</p>
+        <p class="paragraph">Second paragraph</p>
+        <p class="paragraph">Third paragraph</p>
+      </div>
+
+</body>
+<script>
+// getElementsByClassName will return an HTMLCollection
+const paragraphsHTMLCollection = document.getElementsByClassName("paragraph");
+console.log(paragraphsHTMLCollection);
+
+// Use the index to get the first paragraph
+let firstParagraph1 = paragraphsHTMLCollection[0];
+console.log(firstParagraph1);
+
+// Use the length property
+console.log(paragraphsHTMLCollection.length);
+
+paragraphsHTMLCollection.forEach(ch => console.log(ch));
+
+console.log('==============================================')
+
+
+// querySelectorAll will return a Nodelist
+const paragraphsNodeList = document.querySelectorAll(".paragraph");
+console.log(paragraphsNodeList);
+
+// Use the index to get the first paragraph
+let firstParagraph2 = paragraphsNodeList[0];
+console.log(firstParagraph2);
+
+// Use the length property
+console.log(paragraphsNodeList.length);
+
+paragraphsNodeList.forEach(ch => console.log(ch));
+</script>
+</html>

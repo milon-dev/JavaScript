@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>This Keyword</title>
+</head>
+<body>
+    
+    <script>
+        const JavaScript = {
+            name: "JavaScript",
+            libarie: ["React", "Angular", "Vue"],
+            printLibarie: function() {
+                console.log(this);
+                this.libarie.forEach((libary) =>{
+                    console.log(this);
+                    console.log(this.name + " loves " + libary);
+                });
+            }
+        }
+
+        JavaScript.printLibarie();
+    </script>
+</body>
+</html>

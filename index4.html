@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Notation Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .example {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #007bff;
+        }
+        .result {
+            background-color: #e9ecef;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            font-family: monospace;
+        }
+        .explanation {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #d1ecf1;
+            border-radius: 5px;
+            border-left: 4px solid #17a2b8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>JavaScript Scientific Notation</h1>
+        
+        <div class="example">
+            <h3>Example Code:</h3>
+            <pre><code>let x = 123e5;
+let y = 123e-5;
+document.getElementById("demo").innerHTML = x + "&lt;br&gt;" + y;</code></pre>
+        </div>
+
+        <div class="result">
+            <h3>Result:</h3>
+            <div id="demo"></div>
+        </div>
+
+        <div class="explanation">
+            <h3>Explanation:</h3>
+            <ul>
+                <li><strong>123e5</strong> = 123 × 10^5 = 12,300,000</li>
+                <li><strong>123e-5</strong> = 123 × 10^(-5) = 0.00123</li>
+                <li>The 'e' stands for "exponent" in scientific notation</li>
+                <li>Positive exponent (e5) moves decimal right</li>
+                <li>Negative exponent (e-5) moves decimal left</li>
+            </ul>
+        </div>
+
+        <div class="example">
+            <h3>More Examples:</h3>
+            <div id="more-examples"></div>
+        </div>
+    </div>
+
+    <script>
+        // Original example
+        let x = 123e5;
+        let y = 123e-5;
+        document.getElementById("demo").innerHTML = x + "<br>" + y;
+
+        // Additional examples
+        let examples = [
+            { expression: "2e3", value: 2e3, description: "2 × 10^3" },
+            { expression: "2e-3", value: 2e-3, description: "2 × 10^(-3)" },
+            { expression: "1.5e2", value: 1.5e2, description: "1.5 × 10^2" },
+            { expression: "1.5e-2", value: 1.5e-2, description: "1.5 × 10^(-2)" },
+            { expression: "1e6", value: 1e6, description: "1 × 10^6 (1 million)" },
+            { expression: "1e-6", value: 1e-6, description: "1 × 10^(-6) (1 millionth)" }
+        ];
+
+        let examplesHtml = "";
+        examples.forEach(example => {
+            examplesHtml += `<p><strong>${example.expression}</strong> = ${example.value} (${example.description})</p>`;
+        });
+        document.getElementById("more-examples").innerHTML = examplesHtml;
+    </script>
+</body>
+</html>

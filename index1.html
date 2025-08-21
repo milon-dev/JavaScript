@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple This Binding Example</title>
+    <style>
+        .output {
+            background-color: #f0f0f0;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Simple This Binding Example</h1> 
+
+    <button type="button" onclick='testBinding()'>Test Binding</button>
+
+    <div id="output" class="output"></div>
+
+    <script>
+        // Declare variables in global scope
+        var globalVar = "I'm a var";
+        let globalLet = "I'm a let";
+        const globalConst = "I'm a const";
+
+        function testBinding() {
+            const output = document.getElementById("output");
+            let result = "";
+
+            result += "<h3>Testing This Binding:</h3>";
+            
+            // Test var - BINDS to this
+            result += `this.globalVar: "${this.globalVar}"<br>`;
+            
+            // Test let - DOES NOT bind to this
+            result += `this.globalLet: "${this.globalLet}"<br>`;
+            
+            // Test const - DOES NOT bind to this
+            result += `this.globalConst: "${this.globalConst}"<br><br>`;
+
+            result += "<h3>Direct Access (All Work):</h3>";
+            result += `globalVar: "${globalVar}"<br>`;
+            result += `globalLet: "${globalLet}"<br>`;
+            result += `globalConst: "${globalConst}"<br>`;
+
+            output.innerHTML = result;
+        }
+    </script>
+</body>
+</html>
